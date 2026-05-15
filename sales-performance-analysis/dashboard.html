@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Analysis dashboard — Sales Performance Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-nav" aria-label="Main">
+      <a class="brand" href="index.html">Sales<span>Intel</span></a>
+      <ul>
+        <li><a class="nav-link" href="index.html">Overview</a></li>
+        <li><a class="nav-link" href="dashboard.html" aria-current="page">Analysis dashboard</a></li>
+        <li><a class="nav-link" href="case-study.html">Case study</a></li>
+      </ul>
+    </nav>
+
+    <header class="page-block">
+      <p class="eyebrow">Live-style demo</p>
+      <h1>Analysis dashboard</h1>
+      <p class="subtitle" id="filterContext">
+        Fiscal YTD view — revenue, pipeline, and territory attainment vs. plan (illustrative sample data for portfolio presentation).
+      </p>
+    </header>
+
+    <div class="dash-filters" role="group" aria-label="Time range">
+      <button type="button" class="active" data-range="ytd">Fiscal YTD</button>
+      <button type="button" data-range="q">Current quarter</button>
+      <button type="button" data-range="90">Trailing 90 days</button>
+    </div>
+
+    <div class="kpi-row" aria-label="Key performance indicators">
+      <div class="stat-card">
+        <div class="label">Bookings vs. plan</div>
+        <div class="value">$24.1M</div>
+        <div class="delta up">↑ 6.2% vs. plan</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Win rate</div>
+        <div class="value">31.4%</div>
+        <div class="delta up">↑ 2.1 pts YoY</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Avg. sales cycle</div>
+        <div class="value">87 days</div>
+        <div class="delta down">↓ 9 days vs. prior year</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Pipeline coverage</div>
+        <div class="value">3.1×</div>
+        <div class="delta up">Target 2.8×</div>
+      </div>
+    </div>
+
+    <section aria-labelledby="charts-heading">
+      <h2 id="charts-heading" class="section-title">Trends &amp; mix</h2>
+      <div class="dash-grid">
+        <div class="panel">
+          <h3>Net new ARR by month</h3>
+          <div class="chart-wrap">
+            <canvas id="chartArr" aria-label="Line chart of net new ARR by month"></canvas>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Bookings by territory</h3>
+          <div class="chart-wrap">
+            <canvas id="chartTerritory" aria-label="Bar chart of bookings by territory"></canvas>
+          </div>
+        </div>
+        <div class="panel wide">
+          <h3>Rep leaderboard — QTD attainment</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Rep</th>
+                  <th scope="col">Territory</th>
+                  <th scope="col">Quota</th>
+                  <th scope="col">Closed</th>
+                  <th scope="col">Attainment</th>
+                  <th scope="col">vs. goal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>M. Okonkwo</td>
+                  <td>North Central</td>
+                  <td class="num">$1.20M</td>
+                  <td class="num">$1.14M</td>
+                  <td class="num">95%</td>
+                  <td><span class="pill-goal behind">Behind</span></td>
+                </tr>
+                <tr>
+                  <td>J. Patel</td>
+                  <td>West</td>
+                  <td class="num">$1.35M</td>
+                  <td class="num">$1.48M</td>
+                  <td class="num">110%</td>
+                  <td><span class="pill-goal on">On track</span></td>
+                </tr>
+                <tr>
+                  <td>R. Santos</td>
+                  <td>Southeast</td>
+                  <td class="num">$1.10M</td>
+                  <td class="num">$0.99M</td>
+                  <td class="num">90%</td>
+                  <td><span class="pill-goal behind">Behind</span></td>
+                </tr>
+                <tr>
+                  <td>A. Chen</td>
+                  <td>Northeast</td>
+                  <td class="num">$1.45M</td>
+                  <td class="num">$1.62M</td>
+                  <td class="num">112%</td>
+                  <td><span class="pill-goal on">On track</span></td>
+                </tr>
+                <tr>
+                  <td>T. Berg</td>
+                  <td>EMEA North</td>
+                  <td class="num">€0.95M</td>
+                  <td class="num">€0.88M</td>
+                  <td class="num">93%</td>
+                  <td><span class="pill-goal behind">Behind</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="dash-footnote">Figures mirror the type of rollups produced in Power BI from a SQL warehouse, with Pandas used in the pipeline for cleansing and hierarchy mapping.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Made with &hearts; by <strong>Shreshth Tyagi</strong></p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    (function () {
+      var muted = "#8b9bb0";
+      var grid = "rgba(255,255,255,0.06)";
+      var accent = "#3d9cf0";
+
+      var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      var arr = [1.2, 1.35, 1.5, 1.42, 1.68, 1.85, 1.9, 2.05, 2.12, 2.0, 2.18, 2.25];
+
+      new Chart(document.getElementById("chartArr"), {
+        type: "line",
+        data: {
+          labels: months,
+          datasets: [{
+            label: "Net new ARR ($M)",
+            data: arr,
+            borderColor: accent,
+            backgroundColor: "rgba(61, 156, 240, 0.12)",
+            fill: true,
+            tension: 0.35,
+            pointRadius: 3,
+            pointHoverRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: muted } }
+          },
+          scales: {
+            x: {
+              ticks: { color: muted, maxRotation: 0 },
+              grid: { color: grid }
+            },
+            y: {
+              ticks: { color: muted },
+              grid: { color: grid }
+            }
+          }
+        }
+      });
+
+      new Chart(document.getElementById("chartTerritory"), {
+        type: "bar",
+        data: {
+          labels: ["West", "Northeast", "North Central", "Southeast", "EMEA N", "EMEA S"],
+          datasets: [{
+            label: "Bookings ($M)",
+            data: [6.2, 5.8, 4.9, 4.4, 3.1, 2.7],
+            backgroundColor: [
+              "rgba(61, 156, 240, 0.85)",
+              "rgba(167, 139, 250, 0.85)",
+              "rgba(52, 211, 153, 0.85)",
+              "rgba(61, 156, 240, 0.55)",
+              "rgba(167, 139, 250, 0.55)",
+              "rgba(52, 211, 153, 0.55)"
+            ],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: {
+              ticks: { color: muted, maxRotation: 35 },
+              grid: { display: false }
+            },
+            y: {
+              ticks: { color: muted },
+              grid: { color: grid }
+            }
+          }
+        }
+      });
+
+      var buttons = document.querySelectorAll(".dash-filters button");
+      var ctxText = document.getElementById("filterContext");
+      var copy = {
+        ytd: "Fiscal YTD view — revenue, pipeline, and territory attainment vs. plan (illustrative sample data for portfolio presentation).",
+        q: "Current quarter slice — emphasizes short-cycle deals and in-quarter commits (illustrative sample data).",
+        "90": "Trailing 90 days — useful for spotting recent momentum shifts by territory (illustrative sample data)."
+      };
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          buttons.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          var key = btn.getAttribute("data-range");
+          if (ctxText && copy[key]) ctxText.textContent = copy[key];
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

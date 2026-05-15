@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Case study — Sales Performance Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-nav" aria-label="Main">
+      <a class="brand" href="index.html">Sales<span>Intel</span></a>
+      <ul>
+        <li><a class="nav-link" href="index.html">Overview</a></li>
+        <li><a class="nav-link" href="dashboard.html">Analysis dashboard</a></li>
+        <li><a class="nav-link" href="case-study.html" aria-current="page">Case study</a></li>
+      </ul>
+    </nav>
+
+    <header class="page-block">
+      <p class="eyebrow">B2B SaaS · North America + EMEA</p>
+      <h1>Case study: Reviving forecast accuracy &amp; rep productivity</h1>
+      <p class="subtitle">
+        How a unified analytics layer and executive dashboards helped a mid-market software company stabilize pipeline hygiene and lift win rate within two fiscal quarters.
+      </p>
+    </header>
+
+    <p class="case-banner">
+      <strong style="color: var(--text);">Representative narrative.</strong> This case is a composite based on typical sales analytics engagements; company name, figures, and timelines are illustrative for a portfolio context, not a single confidential client record.
+    </p>
+
+    <div class="case-grid">
+      <div class="case-main">
+        <article class="card">
+          <h2>Situation</h2>
+          <p>
+            “NimbusEdge Analytics” (fictional) sells subscription data products to enterprises. Leadership saw revenue growth slow despite a larger SDR team. CRM data was noisy: stages were inconsistent, territories overlapped after a re-org, and regional VPs each maintained their own Excel trackers. Forecast calls relied on rep self-reporting with limited tie-out to actual funnel history.
+          </p>
+        </article>
+
+        <article class="card">
+          <h2>Approach</h2>
+          <p style="margin-bottom: 1rem;">
+            Workstreams ran in parallel: warehouse modeling, hygiene rules, and visualization.
+          </p>
+          <ul class="timeline">
+            <li>
+              <strong>SQL &amp; warehouse</strong>
+              Staged opportunity, account hierarchy, and product SKU mapping in the warehouse; conformed grain at opportunity-line and weekly snapshot for point-in-time pipeline.
+            </li>
+            <li>
+              <strong>Python &amp; Pandas</strong>
+              Automated cleansing (duplicate leads, orphan opps), recalculated stage aging from activity timestamps, and built territory-to-rep attribution tables after the re-org.
+            </li>
+            <li>
+              <strong>Power BI</strong>
+              Executive dashboard: bookings vs. plan, coverage ratio, stage conversion, and rep attainment; drill-through to opportunity detail for sales ops.
+            </li>
+            <li>
+              <strong>Excel</strong>
+              Ad-hoc what-if scenarios for comp plan changes and seasonal uplift models for finance alignment.
+            </li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2>Outcomes (illustrative)</h2>
+          <p style="margin-bottom: 0.75rem;">
+            Within roughly two quarters of operating the new reporting cadence, the organization reported the following directional improvements (not audited; for storytelling only):
+          </p>
+          <div class="outcome-grid">
+            <div class="outcome-tile">
+              <div class="big">+18%</div>
+              <div class="lbl">Win rate vs. prior-year baseline</div>
+            </div>
+            <div class="outcome-tile">
+              <div class="big">−12</div>
+              <div class="lbl">Days shaved from avg. sales cycle</div>
+            </div>
+            <div class="outcome-tile">
+              <div class="big">92%</div>
+              <div class="lbl">Forecast variance (MAPE) vs. actual — down from prior spread</div>
+            </div>
+          </div>
+          <p>
+            Sales ops used the territory views to coach three underperforming regions on stage progression; product marketing paired the dashboard’s loss-reason tags with competitive win/loss interviews to sharpen two GTM plays.
+          </p>
+          <blockquote class="case-quote">
+            “We finally had one version of the truth in forecast reviews. Reps still live in CRM day to day — but leadership stopped debating spreadsheets.”
+            <cite>— VP Sales Operations (composite quote)</cite>
+          </blockquote>
+        </article>
+      </div>
+
+      <aside class="case-sidebar" aria-label="Case facts">
+        <div class="panel">
+          <h3>At a glance</h3>
+          <dl>
+            <dt>Industry</dt>
+            <dd>B2B SaaS / data infrastructure</dd>
+            <dt>Geo</dt>
+            <dd>NA + EMEA</dd>
+            <dt>Stack called out</dt>
+            <dd>SQL, Python, Pandas, Power BI, Excel</dd>
+            <dt>Primary KPIs</dt>
+            <dd>Bookings, win rate, cycle time, pipeline coverage</dd>
+          </dl>
+        </div>
+        <div class="panel">
+          <h3>Artifacts delivered</h3>
+          <ul style="margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.9rem;">
+            <li>Semantic model + star schema notes</li>
+            <li>Weekly KPI pack + monthly exec deck</li>
+            <li>Rep &amp; territory scorecards</li>
+            <li>Playbook for CRM stage definitions</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Made with &hearts; by <strong>Shreshth Tyagi</strong></p>
+    </footer>
+  </div>
+</body>
+</html>
